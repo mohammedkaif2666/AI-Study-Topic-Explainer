@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #f7fbff;
+  --foreground: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.16), transparent 24%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.18), transparent 22%),
+    radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.14), transparent 22%),
+    linear-gradient(180deg, #f8fbff 0%, #edf4ff 48%, #fefaf0 100%);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 78%);
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.18);
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-[28px] border border-white/60 bg-white/70 shadow-float backdrop-blur-xl transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-white/80 bg-white/80 shadow-2xl;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center rounded-full border border-slate-200/70 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-600;
+  }
+
+  .pill {
+    @apply rounded-full border border-slate-200/70 bg-white/80 px-3 py-1 text-sm text-slate-700 transition-all hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700;
+  }
+}
+
+/* Custom scrollbar for better look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-200 transition-colors hover:bg-slate-300;
+}
